@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>Omniston Pay Docs</title>
+    <meta
+      name="description"
+      content="Docs for the Omniston Pay demo, SDK integration, environment variables, and GitHub Pages deployment."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <span class="blob blob--ton"></span>
+      <span class="blob blob--violet"></span>
+      <span class="blob blob--teal"></span>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <main class="app app--docs">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand__mark brand__mark--text">M</span>
+          <span class="brand__text"><strong>Omniston<span>Pay</span></strong><em>demo docs</em></span>
+        </div>
+        <nav class="topnav" aria-label="Demo navigation">
+          <a href="./">Demo</a>
+          <a href="./checkout.html">Checkout</a>
+        </nav>
+      </header>
+
+      <section class="card docs-card">
+        <div class="card__head">
+          <h1>Public demo</h1>
+          <span class="badge badge--live"><i></i><span>GitHub Pages</span></span>
+        </div>
+        <p>
+          This site hosts the wallet-owned Omniston Pay demo. It can quote routes,
+          build TonConnect payloads, and prepare EVM typed-data orders without
+          embedding private backend credentials or service project IDs.
+        </p>
+        <div class="docs-actions">
+          <a class="btn btn--primary-link" href="./">Open swap demo</a>
+          <a class="btn btn--ghost" href="./checkout.html">Open checkout demo</a>
+        </div>
+      </section>
+
+      <section class="card docs-card">
+        <div class="card__head"><h1>Environment</h1></div>
+        <div class="docs-grid">
+          <div>
+            <strong>VITE_WC_PROJECT_ID</strong>
+            <span>Optional Reown/WalletConnect project id for the mobile QR EVM flow.</span>
+          </div>
+          <div>
+            <strong>VITE_TONCONNECT_MANIFEST</strong>
+            <span>Optional public HTTPS manifest URL. The Pages demo serves one from this site by default.</span>
+          </div>
+          <div>
+            <strong>VITE_BACKEND_URL</strong>
+            <span>Optional proxy relayer base URL. Leave empty for a client-only public demo.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card docs-card">
+        <div class="card__head"><h1>SDK shape</h1></div>
+        <pre class="code-sample"><code>import { OmnistonPay } from "omniston-pay";
+
+const pay = new OmnistonPay();
+const quote = await pay.getQuote({ from: "usdt-ton", to: "ton-native", amount: "25" });
+const swap = await pay.createSwap({ from, to, amount, senderAddress, recipientAddress });</code></pre>
+      </section>
+
+      <section class="card docs-card">
+        <div class="card__head"><h1>Publish safety</h1></div>
+        <ul class="docs-list">
+          <li>No private `.env` files are tracked.</li>
+          <li>No WalletConnect project id is hardcoded.</li>
+          <li>No custodial backend URL is hardcoded into public builds.</li>
+          <li>The default recipient is a zero demo address, not an operational wallet.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

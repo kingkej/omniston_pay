@@ -1,0 +1,39 @@
+{
+  "name": "omniston-pay",
+  "version": "0.1.0",
+  "description": "Wallet-agnostic SDK: pay in USDT (TON or cross-chain) and deliver the swap to any TON address. Built on STON.fi Omniston.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "dev": "vite",
+    "build:example": "vite build",
+    "build:pages": "npm run build && npm run build:example",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.2.0",
+    "@ston-fi/omniston-sdk": "^0.8.3"
+  },
+  "devDependencies": {
+    "@tonconnect/ui": "^2.0.9",
+    "@walletconnect/ethereum-provider": "^2.23.9",
+    "tsup": "^8.5.1",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2"
+  }
+}
